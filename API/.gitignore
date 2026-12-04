@@ -1,0 +1,5 @@
+venv/
+__pycache__/
+*.pyc
+stages.db
+.env
