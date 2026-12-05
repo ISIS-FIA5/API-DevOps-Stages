@@ -18,9 +18,9 @@ Accéder au Swagger :
    ```
 2. Lancer l'image Docker :
    ```bash
-   docker run --name stages-api stages-api:v1 -d
+   docker run --name stages-api stages-api:v1
    ```
    OU en toile de fond :
    ```bash
-   docker run -d --name stages-api stages-api:v1 -d
+   docker run -d --name stages-api stages-api:v1
    ```
