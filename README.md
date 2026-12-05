@@ -4,23 +4,28 @@
 
 Lancer l'API en local :
 ```bash
-python -m uvicorn app.main:app --reload
+> cd back
+> python -m uvicorn app.main:app --reload
 ```
 
 Accéder au Swagger :
-[http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+[http://localhost:8000/docs](http://localhost:8000/docs)
 
 ## Docker
 
 1. Construire l'image Docker :
    ```bash
-   docker build -t stages-api:v1 back
+   > cd back
+   > docker build -t stages-api:v1 .
    ```
 2. Lancer l'image Docker :
    ```bash
-   docker run --name stages-api stages-api:v1
+   > docker run --name stages-api -p 8000:8000 stages-api:v1
    ```
    OU en toile de fond :
    ```bash
-   docker run -d --name stages-api stages-api:v1
+   > docker run -d --name stages-api -p 8000:8000 stages-api:v1
    ```
+
+Accéder au Swagger :
+[http://localhost:8000/docs](http://localhost:8000/docs)
