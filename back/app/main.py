@@ -178,7 +178,7 @@ def modifier(internship_id: int, data: schemas.InternshipUpdate,
 # DELETE /internships/{id}
 @app.delete("/internships/{internship_id}", response_model=schemas.StatusMessage,
             responses={
-                400: {
+                404: {
                     "model": schemas.ErrorMessage,
                     "description": "Internship doesn't exist"
                 }
@@ -187,8 +187,8 @@ def modifier(internship_id: int, data: schemas.InternshipUpdate,
 def supprimer(internship_id: int, db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
     if obj is None:
-        return JSONResponse(status_code=400,
-                            content={"status": 400, "error": "Deletion failed, the internship doesn't exist"})
+        return JSONResponse(status_code=404,
+                            content={"status": 404, "error": "Deletion failed, the internship doesn't exist"})
     db.delete(obj)
     db.commit()
     return {"status": 200, "message": "Internship deleted successfully"}
