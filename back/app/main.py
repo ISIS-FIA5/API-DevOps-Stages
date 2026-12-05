@@ -129,12 +129,11 @@ def _creer(data: schemas.InternshipCreate, db: Session):
     except Exception:
         db.rollback()
         return JSONResponse(status_code=400,
-                            content={"status": 400, "message": "Creation failed"})
+                            content={"status": 400, "error": "Creation failed"})
     return {"status": 200, "message": "Internship created successfully"}
 
 
 # POST /internships : création (id automatique ou fourni dans le body)
-# Fonctionne
 @app.post("/internships", response_model=schemas.StatusMessage,
           tags=["Internships"])
 def creer(data: schemas.InternshipCreate, db: Session = Depends(get_db)):
