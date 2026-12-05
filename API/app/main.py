@@ -1,5 +1,5 @@
 from typing import List
-from fastapi import FastAPI, Depends, HTTPException, Request
+from fastapi import FastAPI, Depends, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -31,7 +31,7 @@ async def validation_handler(request: Request, exc: RequestValidationError):
     if request.method == "POST":
         message = "Creation failed"
     elif request.method == "DELETE":
-        message = "Delete failed"
+        message = "Deletion failed"
     else:
         message = "Validation failed"
     return JSONResponse(
@@ -59,7 +59,8 @@ def lister(db: Session = Depends(get_db)):
 def lire(internship_id: int, db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
     if obj is None:
-        raise HTTPException(status_code=404, detail="Internship not found")
+        return JSONResponse(status_code=404,
+                            content={"status": 404, "error": "Internship not found"})
     return obj
 
 
@@ -67,7 +68,7 @@ def _creer(data: schemas.InternshipCreate, db: Session):
     # Echec si l'id fourni existe déjà
     if data.id is not None and db.get(models.Internship, data.id) is not None:
         return JSONResponse(status_code=400,
-                            content={"status": 400, "message": "Creation failed"})
+                            content={"status": 400, "error": "Creation failed, internship already exists"})
     try:
         obj = models.Internship(**data.model_dump(exclude_none=True))
         db.add(obj)
@@ -76,22 +77,14 @@ def _creer(data: schemas.InternshipCreate, db: Session):
         db.rollback()
         return JSONResponse(status_code=400,
                             content={"status": 400, "message": "Creation failed"})
-    return {"status": 200, "message": "Creation successful"}
+    return {"status": 200, "message": "Internship created successfully"}
 
 
 # POST /internships : création (id automatique ou fourni dans le body)
+# Fonctionne
 @app.post("/internships", response_model=schemas.StatusMessage,
           tags=["Internships"])
 def creer(data: schemas.InternshipCreate, db: Session = Depends(get_db)):
-    return _creer(data, db)
-
-
-# POST /internships/{id} : création avec id dans l'URL (comme dans la spec)
-@app.post("/internships/{internship_id}", response_model=schemas.StatusMessage,
-          tags=["Internships"])
-def creer_avec_id(internship_id: int, data: schemas.InternshipCreate,
-                  db: Session = Depends(get_db)):
-    data.id = internship_id
     return _creer(data, db)
 
 
@@ -102,12 +95,14 @@ def modifier(internship_id: int, data: schemas.InternshipUpdate,
              db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
     if obj is None:
-        raise HTTPException(status_code=404, detail="Internship not found")
+        return JSONResponse(status_code=404,
+                            content={"status": 404, "error": "Internship not found"})
     for champ, valeur in data.model_dump().items():
         setattr(obj, champ, valeur)
     db.commit()
     db.refresh(obj)
-    return obj
+    return JSONResponse(status_code=200,
+                        content={"status": 200, "message": "Internship updated successfully"})
 
 
 # DELETE /internships/{id}
@@ -117,7 +112,7 @@ def supprimer(internship_id: int, db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
     if obj is None:
         return JSONResponse(status_code=400,
-                            content={"status": 400, "message": "Delete failed"})
+                            content={"status": 400, "error": "Deletion failed, the internship doesn't exist"})
     db.delete(obj)
     db.commit()
-    return {"status": 200, "message": "Delete successful"}
+    return {"status": 200, "message": "Internship deleted successfully"}
