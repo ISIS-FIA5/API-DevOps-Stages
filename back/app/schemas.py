@@ -33,3 +33,7 @@ class InternshipOut(InternshipBase):
 class StatusMessage(BaseModel):
     status: int
     message: str
+
+class ErrorMessage(BaseModel):
+    status: int
+    error: str

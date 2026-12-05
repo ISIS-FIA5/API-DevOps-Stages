@@ -108,7 +108,13 @@ def lister(db: Session = Depends(get_db)):
 
 # GET /internships/{id} : un stage
 @app.get("/internships/{internship_id}", response_model=schemas.InternshipOut,
-         tags=["Internships"])
+        responses={
+            404: {
+                "model": schemas.ErrorMessage,
+                "description": "Internship not found"
+            }
+        },
+        tags=["Internships"])
 def lire(internship_id: int, db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
     if obj is None:
@@ -135,14 +141,26 @@ def _creer(data: schemas.InternshipCreate, db: Session):
 
 # POST /internships : création (id automatique ou fourni dans le body)
 @app.post("/internships", response_model=schemas.StatusMessage,
+          responses={
+                400: {
+                    "model": schemas.ErrorMessage,
+                    "description": "Internship already exists"
+                }
+            },
           tags=["Internships"])
 def creer(data: schemas.InternshipCreate, db: Session = Depends(get_db)):
     return _creer(data, db)
 
 
 # PUT /internships/{id} : modification
-@app.put("/internships/{internship_id}", response_model=schemas.InternshipOut,
-         tags=["Internships"])
+@app.put("/internships/{internship_id}", response_model=schemas.StatusMessage,
+        responses={
+            404: {
+                "model": schemas.ErrorMessage,
+                "description": "Internship not found"
+            }
+        },
+        tags=["Internships"])
 def modifier(internship_id: int, data: schemas.InternshipUpdate,
              db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
@@ -159,6 +177,12 @@ def modifier(internship_id: int, data: schemas.InternshipUpdate,
 
 # DELETE /internships/{id}
 @app.delete("/internships/{internship_id}", response_model=schemas.StatusMessage,
+            responses={
+                400: {
+                    "model": schemas.ErrorMessage,
+                    "description": "Internship doesn't exist"
+                }
+            },
             tags=["Internships"])
 def supprimer(internship_id: int, db: Session = Depends(get_db)):
     obj = db.get(models.Internship, internship_id)
