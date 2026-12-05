@@ -4,18 +4,13 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
+from datetime import date
 
 from . import models, schemas
 from .database import engine, SessionLocal
 
+# Création de la table internships
 models.Base.metadata.create_all(bind=engine)
-
-app = FastAPI(
-    title="API de gestion des stages",
-    description="Mini-projet Cloud Computing : gestion des stages des étudiants",
-    version="1.0.0",
-)
-
 
 def get_db():
     db = SessionLocal()
@@ -24,6 +19,64 @@ def get_db():
     finally:
         db.close()
 
+def add_three_internships():
+    """
+    Ajout de 5 stages au lancement de l'appli
+    """
+    all_internships = [
+        models.Internship(
+            studentName="Steve LePoisson",
+            companyName="Midegec",
+            internshipTitle="Stage de recherche en Machine Learning",
+            startDate=date(2026, 12, 12),
+            endDate=date(2027, 3, 25)
+        ),
+        models.Internship(
+            studentName="Nicolas Klein",
+            companyName="ESN Lambda",
+            internshipTitle="Stage de développement mobile",
+            startDate=date(2026, 12, 12),
+            endDate=date(2027, 3, 25)
+        ),
+        models.Internship(
+            studentName="Jean-Pierre Ahuri",
+            companyName="TrySanté Mutuelle",
+            internshipTitle="Stage de consulting",
+            startDate=date(2027, 2, 1),
+            endDate=date(2027, 6, 20)
+        ),
+        models.Internship(
+            studentName="Alexis Chantebois",
+            companyName="Himun France",
+            internshipTitle="Stage d'interopérabilité",
+            startDate=date(2027, 4, 1),
+            endDate=date(2027, 8, 1)
+        ),
+        models.Internship(
+            studentName="Yolande Bernard",
+            companyName="Bergon-Latoile",
+            internshipTitle="Stage de recherche en deep learning",
+            startDate=date(2027, 5, 12),
+            endDate=date(2027, 9, 1)
+        )
+    ]
+
+    db = SessionLocal()
+
+    # Ajout des 5 stages si la table est vide
+    if db.query(models.Internship).count() == 0:
+        db.add_all(all_internships)
+        db.commit()
+
+    db.close()
+
+app = FastAPI(
+    title="API de gestion des stages",
+    description="Mini-projet Cloud Computing : gestion des stages des étudiants",
+    version="1.0.0",
+)
+
+add_three_internships()
 
 # Erreurs de validation : 400 au lieu de 422, avec le message de la spec
 @app.exception_handler(RequestValidationError)
