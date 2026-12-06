@@ -82,17 +82,16 @@ Si le stage à supprimer n'existe pas, l'API renvoie une erreur 404.
 Le workflow GitHub Actions publie le contenu du dossier `front/` à chaque push sur `main`.
 Dans les paramètres du dépôt, choisir **Settings > Pages > Source > GitHub Actions**.
 
-Une fois l'API déployée, remplacer l'URL locale dans `front/script.js` par l'URL publique de l'API et autoriser l'origine GitHub Pages dans la configuration CORS du backend.
-
 ## Captures d'écran
 
 ### Dépôt GitHub
 ![Arborescence du dépôt GitHub](captures_ecran/depot_github.png)
 
 ### Déploiement sur Render
-![Service Render en statut Live](captures/02-render-live.png)
+![Service Render en statut Live](captures_ecran/render_live.png)
 
-![Configuration du Web Service (Root Directory, Docker, plan Free)](captures/03-render-config.png)
+![Configuration du Web Service (Root Directory, Docker, plan Free)](captures_ecran/render_config_01.png)
+![Configuration du Web Service (Root Directory, Docker, plan Free)](captures_ecran/render_config_02.png)
 
 ### Swagger de l'API déployée
 ![Swagger sur l'URL Render](captures_ecran/swagger.png)
