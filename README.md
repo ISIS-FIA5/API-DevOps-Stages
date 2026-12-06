@@ -1,7 +1,7 @@
 # API DevOps Stages
 
 - **API publique** : [https://api-devops-stages.onrender.com](https://api-devops-stages.onrender.com)
-- **Documentation interactive (Swagger)** : [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Documentation interactive (Swagger)** : [https://api-devops-stages.onrender.com/docs](https://api-devops-stages.onrender.com/docs)
 - **Front** : [https://isis-fia5.github.io/API-DevOps-Stages](https://isis-fia5.github.io/API-DevOps-Stages)
 
 ## API
