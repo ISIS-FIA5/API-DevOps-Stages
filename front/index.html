@@ -1,11 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#f5f7fb">
+    <title>Stages — Gestion des stages</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>Welcome to My Website</h1>
+    <header class="site-header">
+        <a class="brand" href="#" aria-label="Stages, accueil">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <span>Stages</span>
+        </a>
+        <div class="api-status" id="api-status" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="api-status-label">Connexion à l’API…</span>
+        </div>
+    </header>
+
+    <main class="page">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">ESPACE DE GESTION</p>
+                <h1 id="page-title">Suivi des stages</h1>
+                <p class="page-description">Centralisez les stages et leurs informations en un seul endroit.</p>
+            </div>
+            <div class="total-card" aria-live="polite">
+                <span class="total-number" id="internship-count">—</span>
+                <span class="total-label">stage(s) enregistré(s)</span>
+            </div>
+        </section>
+
+        <div class="content-grid">
+            <section class="panel form-panel" aria-labelledby="form-title">
+                <div class="panel-heading">
+                    <div class="section-icon" aria-hidden="true">+</div>
+                    <div>
+                        <h2 id="form-title">Ajouter un stage</h2>
+                        <p>Renseignez les informations ci-dessous.</p>
+                    </div>
+                </div>
+
+                <div id="form-message" class="form-message" role="status" aria-live="polite" hidden></div>
+
+                <form id="internship-form">
+                    <div class="field">
+                        <label for="studentName">Nom de l’étudiant</label>
+                        <input id="studentName" name="studentName" type="text" autocomplete="name" placeholder="Ex. Camille Martin" required>
+                    </div>
+                    <div class="field">
+                        <label for="companyName">Entreprise d’accueil</label>
+                        <input id="companyName" name="companyName" type="text" placeholder="Ex. Entreprise ABC" required>
+                    </div>
+                    <div class="field">
+                        <label for="internshipTitle">Intitulé du stage</label>
+                        <input id="internshipTitle" name="internshipTitle" type="text" placeholder="Ex. Développement web" required>
+                    </div>
+                    <div class="date-fields">
+                        <div class="field">
+                            <label for="startDate">Date de début</label>
+                            <input id="startDate" name="startDate" type="date" required>
+                        </div>
+                        <div class="field">
+                            <label for="endDate">Date de fin</label>
+                            <input id="endDate" name="endDate" type="date" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="button button-primary" id="submit-button" type="submit">Enregistrer le stage</button>
+                        <button class="button button-secondary" id="cancel-edit" type="button" hidden>Annuler</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="panel list-panel" aria-labelledby="list-title">
+                <div class="list-heading">
+                    <div>
+                        <p class="eyebrow">VOTRE SUIVI</p>
+                        <h2 id="list-title">Stages enregistrés</h2>
+                    </div>
+                    <button class="button button-secondary refresh-button" id="refresh-button" type="button">
+                        <span aria-hidden="true">↻</span>
+                        Actualiser
+                    </button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Étudiant</th>
+                                <th scope="col">Stage</th>
+                                <th scope="col">Période</th>
+                                <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="internships-list">
+                            <tr>
+                                <td class="table-state" colspan="4">Chargement des stages…</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="list-footnote">Les modifications sont enregistrées directement dans l’API.</p>
+            </section>
+        </div>
+        <footer class="page-footer">Gestion des stages étudiants</footer>
+    </main>
 </body>
 </html>
