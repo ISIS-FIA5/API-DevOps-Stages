@@ -115,4 +115,4 @@ Une fois l'API déployée, remplacer l'URL locale dans `front/script.js` par l'U
 ![DELETE /internships/{id}](captures_ecran/delete_internship.png)
 
 ### Front connecté à l'API
-![Front GitHub Pages affichant les stages](captures/10-front.png)
+![Front GitHub Pages affichant les stages](captures_ecran/front.png)
