@@ -1,1 +1,74 @@
-test
+# API DevOps Stages
+
+## API
+
+Lancer l'API en local :
+```bash
+> cd back
+> python -m uvicorn app.main:app --reload
+```
+
+Accéder au Swagger :
+[http://localhost:8000/docs](http://localhost:8000/docs)
+
+## Docker
+
+1. Construire l'image Docker :
+   ```bash
+   > cd back
+   > docker build -t stages-api:v1 .
+   ```
+2. Lancer l'image Docker :
+   ```bash
+   > docker run --name stages-api -p 8000:8000 stages-api:v1
+   ```
+   OU en toile de fond :
+   ```bash
+   > docker run -d --name stages-api -p 8000:8000 stages-api:v1
+   ```
+
+Accéder au Swagger :
+[http://localhost:8000/docs](http://localhost:8000/docs)
+
+## Endpoints API
+
+### Swagger
+
+> GET /docs
+
+Cet endpoint permet d'accéder au Swagger de l'application et de tester les différents endpoints.
+Le Swagger est fourni par OpenAPI.
+
+### Liste des stages
+
+> GET /internships
+
+Cet endpoint retourne la liste des stages présents dans la base de données SQLite.
+Si aucun stage n'existe dans la table, l'API renvoie un tableau vide.
+
+### Accéder à un stage précis
+
+> GET /internships/{internship_id}
+
+Cet endpoint retourne un stage dont l'identifiant est spécifié dans l'URL.
+Si le stage n'existe pas, l'API renvoie une erreur 404.
+
+### Créer un stage
+
+> POST /internships
+
+Cet endpoint permet de créer un stage. Le corps de la requête doit contenir un objet JSON respectant le schéma InternshipCreate.
+
+### Modifier un stage
+
+> PUT /internships/{internship_id}
+
+Cet endpoint permet de modifier un stage dont l'identifiant est spécifié dans l'URL. Le corps de la requête doit contenir un objet JSON respectant le schéma InternshipCreate.
+Si le stage n'existe pas, l'API renvoie une erreur 404.
+
+### Supprimer un stage
+
+> DELETE /internships/{internship_id}
+
+Cet endpoint permet de supprimer un stage dont l'identifiant est spécifié dans l'URL.
+Si le stage à supprimer n'existe pas, l'API renvoie une erreur 404.
