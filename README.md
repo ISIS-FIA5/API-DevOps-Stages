@@ -72,3 +72,10 @@ Si le stage n'existe pas, l'API renvoie une erreur 404.
 
 Cet endpoint permet de supprimer un stage dont l'identifiant est spécifié dans l'URL.
 Si le stage à supprimer n'existe pas, l'API renvoie une erreur 404.
+
+## Frontend sur GitHub Pages
+
+Le workflow GitHub Actions publie le contenu du dossier `front/` à chaque push sur `main`.
+Dans les paramètres du dépôt, choisir **Settings > Pages > Source > GitHub Actions**.
+
+Une fois l'API déployée, remplacer l'URL locale dans `front/script.js` par l'URL publique de l'API et autoriser l'origine GitHub Pages dans la configuration CORS du backend.
