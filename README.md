@@ -107,6 +107,10 @@ Dans les paramètres du dépôt, choisir **Settings > Pages > Source > GitHub Ac
 
 ![GET /internships](captures_ecran/get_internships.png)
 
+**GET /internships/{id}**
+
+![GET /internships](captures_ecran/get_one_internship.png)
+
 **POST /internships**
 
 ![POST /internships](captures_ecran/post_internship.png)
