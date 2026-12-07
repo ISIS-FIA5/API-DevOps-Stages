@@ -1,5 +1,9 @@
 # API DevOps Stages
 
+## Groupe
+
+- **Aïolah VAÏTI, Lucie GUEYVELIAN, Aimé GOETSCHEL, Alexandre DESOUTTER, Gabin DURAND**
+
 - **API publique** : [https://api-devops-stages.onrender.com](https://api-devops-stages.onrender.com)
 - **Documentation interactive (Swagger)** : [https://api-devops-stages.onrender.com/docs](https://api-devops-stages.onrender.com/docs)
 - **Front** : [https://isis-fia5.github.io/API-DevOps-Stages](https://isis-fia5.github.io/API-DevOps-Stages)
