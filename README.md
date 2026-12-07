@@ -3,6 +3,8 @@
 ## Groupe
 
 - **Aïolah VAÏTI, Lucie GUEYVELIAN, Aimé GOETSCHEL, Alexandre DESOUTTER, Gabin DURAND**
+  
+ ## Ressources
 
 - **API publique** : [https://api-devops-stages.onrender.com](https://api-devops-stages.onrender.com)
 - **Documentation interactive (Swagger)** : [https://api-devops-stages.onrender.com/docs](https://api-devops-stages.onrender.com/docs)
